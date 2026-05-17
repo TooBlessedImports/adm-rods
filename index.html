@@ -11,90 +11,37 @@
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
 
-  body{
-    font-family:'DM Sans',sans-serif;
-    background:#0a0a0a;
-    color:#e8e8e8;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-  }
+  body{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#e8e8e8;min-height:100vh;display:flex;flex-direction:column;}
 
-  /* ===== HEADER ===== */
-  .hdr{
-    background:#0a0a0a;
-    border-bottom:1px solid #1e1e1e;
-    padding:0 2rem;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    height:64px;
-    position:sticky;
-    top:0;
-    z-index:100;
-  }
+  .hdr{background:#0a0a0a;border-bottom:1px solid #1e1e1e;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
   .logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:#fff;line-height:1;}
   .logo span{color:#555;font-size:10px;letter-spacing:3px;display:block;font-family:'DM Sans',sans-serif;font-weight:300;text-transform:uppercase;margin-top:2px;}
   .hdr-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#333;border:1px solid #1e1e1e;padding:4px 12px;border-radius:2px;}
 
-  .btn-p{
-    background:#fff;
-    color:#000;
-    border:none;
-    padding:12px;
-    font-family:'DM Sans',sans-serif;
-    font-size:12px;
-    font-weight:500;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    cursor:pointer;
-    border-radius:2px;
-    transition:background .2s;
-  }
+  .btn-p{background:#fff;color:#000;border:none;padding:12px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s;}
   .btn-p:hover{background:#ddd;}
 
-  /* ===== ADMIN PANEL ===== */
-  #adminPanel{
-    display:none;
-    flex:1;
-    flex-direction:column;
-  }
-  #adminPanel.visible{display:flex;}
+  .admin-wrap{max-width:900px;width:100%;margin:0 auto;padding:2rem;display:flex;flex-direction:column;gap:24px;}
 
-  .admin-wrap{
-    max-width:900px;
-    width:100%;
-    margin:0 auto;
-    padding:2rem;
-    display:flex;
-    flex-direction:column;
-    gap:24px;
-  }
-
-  .panel-hdr{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border-bottom:1px solid #1a1a1a;
-    padding-bottom:1.2rem;
-  }
+  .panel-hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1a1a1a;padding-bottom:1.2rem;}
   .panel-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:5px;color:#fff;}
   .panel-title span{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:2px;color:#444;font-weight:300;display:block;margin-top:2px;}
 
-  .logout-btn{
-    background:none;
-    border:1px solid #222;
-    color:#555;
-    padding:6px 14px;
-    font-family:'DM Sans',sans-serif;
-    font-size:11px;
-    letter-spacing:1.5px;
-    text-transform:uppercase;
-    cursor:pointer;
-    border-radius:2px;
-    transition:all .2s;
-  }
-  .logout-btn:hover{border-color:#555;color:#999;}
+  /* ===== SETTINGS SECTION ===== */
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .sbox{background:#111;border:1px solid #1a1a1a;border-radius:4px;padding:1.2rem;}
+  .sbox-title{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#555;margin-bottom:1rem;}
+  .add-row{display:flex;gap:8px;margin-bottom:10px;}
+  .add-row input{flex:1;background:#0a0a0a;border:1px solid #1e1e1e;color:#ccc;font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;border-radius:2px;outline:none;}
+  .add-row input:focus{border-color:#333;}
+  .add-row button{background:none;border:1px solid #333;color:#666;padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;border-radius:2px;transition:all .2s;white-space:nowrap;}
+  .add-row button:hover{border-color:#555;color:#999;}
+  .tag-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .dtag{display:flex;align-items:center;gap:6px;background:#1a1a1a;border:1px solid #222;border-radius:2px;padding:5px 10px;font-size:11px;color:#777;letter-spacing:1px;text-transform:uppercase;}
+  .dtag button{background:none;border:none;color:#444;cursor:pointer;font-size:13px;line-height:1;margin-left:2px;transition:color .2s;}
+  .dtag button:hover{color:#c0392b;}
+  .dtag.protected button{display:none;}
+  .dtag.protected{opacity:.4;cursor:default;}
 
   /* ===== FORM ===== */
   .aform{background:#111;border:1px solid #1a1a1a;border-radius:4px;padding:1.5rem;}
@@ -103,16 +50,7 @@
   .fg{display:flex;flex-direction:column;gap:6px;}
   .fg.full{grid-column:1/-1;}
   .fg label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;}
-  .fg input,.fg select,.fg textarea{
-    background:#0a0a0a;
-    border:1px solid #1e1e1e;
-    color:#ccc;
-    font-family:'DM Sans',sans-serif;
-    font-size:13px;
-    padding:9px 12px;
-    border-radius:2px;
-    outline:none;
-  }
+  .fg input,.fg select,.fg textarea{background:#0a0a0a;border:1px solid #1e1e1e;color:#ccc;font-family:'DM Sans',sans-serif;font-size:13px;padding:9px 12px;border-radius:2px;outline:none;}
   .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#333;}
   .fg select option{background:#111;}
   .fg textarea{resize:vertical;min-height:70px;}
@@ -126,14 +64,16 @@
   .pprev img{width:100%;height:100%;object-fit:contain;display:block;}
   .pprev-rm{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);border:none;color:#aaa;cursor:pointer;font-size:10px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
 
-  .color-input-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
-  .color-input-row input[type=text]{flex:1;}
-  .color-swatch-preview{width:24px;height:24px;border-radius:50%;border:1px solid #333;flex-shrink:0;transition:background .2s;}
-  .color-add-btn{background:none;border:1px solid #333;color:#666;padding:6px 12px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;border-radius:2px;transition:all .2s;white-space:nowrap;}
+  /* Cor — só picker */
+  .color-input-row{display:flex;gap:10px;align-items:center;margin-bottom:6px;}
+  .color-swatch-preview{width:32px;height:32px;border-radius:50%;border:1px solid #333;flex-shrink:0;transition:background .2s;}
+  .color-hex-label{font-size:12px;color:#555;letter-spacing:1px;font-family:monospace;min-width:60px;}
+  .color-add-btn{background:none;border:1px solid #333;color:#666;padding:6px 14px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;border-radius:2px;transition:all .2s;white-space:nowrap;}
   .color-add-btn:hover{border-color:#555;color:#999;}
   .color-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
   .ctag{display:flex;align-items:center;gap:6px;background:#1a1a1a;border:1px solid #222;border-radius:2px;padding:4px 10px;font-size:11px;color:#777;}
-  .ctag .csw{width:10px;height:10px;border-radius:50%;border:1px solid #333;flex-shrink:0;}
+  .ctag .csw{width:12px;height:12px;border-radius:50%;border:1px solid #333;flex-shrink:0;}
+  .ctag .chex{font-family:monospace;font-size:11px;color:#555;}
   .ctag button{background:none;border:none;color:#444;cursor:pointer;font-size:12px;line-height:1;margin-left:2px;}
   .ctag button:hover{color:#888;}
 
@@ -166,26 +106,16 @@
   .delbtn:hover{border-color:#555;color:#888;}
   .empty{text-align:center;padding:2rem;color:#333;font-size:13px;letter-spacing:1px;}
 
-  /* ===== FOOTER ===== */
-  .sfooter{
-    padding:2rem;
-    border-top:1px solid #161616;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    max-width:900px;
-    width:100%;
-    margin:0 auto;
-  }
+  .sfooter{padding:2rem;border-top:1px solid #161616;display:flex;justify-content:space-between;align-items:center;max-width:900px;width:100%;margin:0 auto;}
   .fbn{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:5px;color:#252525;}
   .fbs{font-size:9px;letter-spacing:3px;color:#222;text-transform:uppercase;}
   .ftxt{font-size:10px;color:#2a2a2a;letter-spacing:1.5px;text-transform:uppercase;}
 
-  /* ===== MOBILE ===== */
   @media (max-width:768px){
     .hdr{padding:0 1rem;}
     .admin-wrap{padding:1.2rem;}
     .fgrid{grid-template-columns:1fr;}
+    .settings-grid{grid-template-columns:1fr;}
     .sfooter{flex-direction:column;gap:12px;text-align:center;padding:1.5rem 1rem;}
   }
 </style>
@@ -197,12 +127,38 @@
   <div class="hdr-tag">Painel Admin</div>
 </header>
 
-<!-- ===== ADMIN PANEL ===== -->
-<div id="adminPanel" style="display:flex;flex:1;flex-direction:column;"
+<div style="flex:1;display:flex;flex-direction:column;">
   <div class="admin-wrap">
 
     <div class="panel-hdr">
       <div class="panel-title">Painel Admin<span>Too Blessed Imports</span></div>
+    </div>
+
+    <!-- SETTINGS: MARCAS + CATEGORIAS -->
+    <div class="settings-grid">
+
+      <!-- MARCAS -->
+      <div class="sbox">
+        <div class="sbox-title">Marcas</div>
+        <div class="add-row">
+          <input type="text" id="newBrand" placeholder="Ex: Nike, Adidas..."
+                 onkeydown="if(event.key==='Enter')addBrand()"/>
+          <button onclick="addBrand()">+ Adicionar</button>
+        </div>
+        <div class="tag-list" id="brandList"></div>
+      </div>
+
+      <!-- CATEGORIAS -->
+      <div class="sbox">
+        <div class="sbox-title">Categorias</div>
+        <div class="add-row">
+          <input type="text" id="newCat" placeholder="Ex: Bonés, Meias..."
+                 onkeydown="if(event.key==='Enter')addCategory()"/>
+          <button onclick="addCategory()">+ Adicionar</button>
+        </div>
+        <div class="tag-list" id="catList"></div>
+      </div>
+
     </div>
 
     <!-- FORM -->
@@ -222,26 +178,14 @@
         <div class="fg"><label>Nome do produto</label><input type="text" id="fName" placeholder="Ex: Air Max 2026"/></div>
         <div class="fg"><label>Preço (R$)</label><input type="number" id="fPrice" placeholder="0"/></div>
 
-        <div class="fg"><label>Categoria</label>
-          <select id="fCat">
-            <option value="tenis">Tênis</option>
-            <option value="roupas">Roupas</option>
-            <option value="acessorios">Acessórios</option>
-          </select>
+        <div class="fg">
+          <label>Categoria</label>
+          <select id="fCat"></select>
         </div>
 
-        <div class="fg"><label>Badge</label>
-          <select id="fBadge" onchange="toggleSale()">
-            <option value="">Nenhum</option>
-            <option value="novo">Novo</option>
-            <option value="destaque">Destaque</option>
-            <option value="sale">Sale</option>
-          </select>
-        </div>
-
-        <div class="fg" id="opGroup" style="display:none;">
-          <label>Preço original (riscado)</label>
-          <input type="number" id="fOld" placeholder="0"/>
+        <div class="fg">
+          <label>Marca</label>
+          <select id="fBrand"></select>
         </div>
 
         <div class="fg full"><label>Descrição</label><textarea id="fDesc" placeholder="Detalhes do produto..."></textarea></div>
@@ -259,11 +203,11 @@
         <div class="fg full">
           <label>Cores disponíveis</label>
           <div class="color-input-row">
-            <input type="text" id="colorName" placeholder="Nome da cor (ex: Preto, Branco, Azul Royal...)"/>
-            <div class="color-swatch-preview" id="colorSwatch" style="background:#888;"></div>
-            <input type="color" id="colorPicker" value="#888888" oninput="updateSwatch()"
-                   style="width:36px;height:36px;padding:2px;background:#111;border:1px solid #333;border-radius:2px;cursor:pointer;flex-shrink:0;"/>
-            <button class="color-add-btn" onclick="addColor()">+ Adicionar</button>
+            <input type="color" id="colorPicker" value="#888888" oninput="updateColorPreview()"
+                   style="width:44px;height:44px;padding:2px;background:#111;border:1px solid #333;border-radius:4px;cursor:pointer;flex-shrink:0;"/>
+            <div class="color-swatch-preview" id="colorSwatch" style="background:#888888;"></div>
+            <span class="color-hex-label" id="colorHexLabel">#888888</span>
+            <button class="color-add-btn" onclick="addColor()">+ Adicionar cor</button>
           </div>
           <div class="color-tags" id="colorTags"></div>
         </div>
@@ -287,7 +231,6 @@
   </footer>
 </div>
 
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
@@ -304,94 +247,172 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
+const DEFAULT_CATS = ['tenis','roupas','acessorios'];
 const svgFb = {
-  tenis: `<svg width="40" height="40" viewBox="0 0 90 90" fill="none"><path d="M12 58c0 0 8-10 18-12l10-2 12-16 12-5 8 3 2 10-5 5-20 5-7 10-30 2z" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M12 58l2 8h62l2-8" stroke="#fff" stroke-width="1.5" fill="none"/></svg>`,
-  roupas: `<svg width="40" height="40" viewBox="0 0 90 90" fill="none"><path d="M30 18l-18 12 8 6 3-3v36h44V33l3 3 8-6-18-12c0 0-5 10-15 10s-15-10-15-10z" stroke="#fff" stroke-width="1.5" fill="none"/></svg>`,
-  acessorios: `<svg width="40" height="40" viewBox="0 0 90 90" fill="none"><rect x="22" y="34" width="46" height="40" rx="3" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M32 34v-8a13 13 0 0126 0v8" stroke="#fff" stroke-width="1.5" fill="none"/></svg>`
-};
-
-const namedColors = {
-  'preto':'#111111','branco':'#f5f5f5','cinza':'#888888','cinza claro':'#cccccc','cinza escuro':'#444444',
-  'vermelho':'#c0392b','azul':'#2980b9','azul royal':'#1a3a8f','azul claro':'#5dade2','verde':'#27ae60',
-  'amarelo':'#f1c40f','laranja':'#e67e22','rosa':'#e91e8c','roxo':'#8e44ad','marrom':'#7b4a2d',
-  'bege':'#d4b896','dourado':'#c9a227','prata':'#b0bec5','off white':'#f0ede6','vinho':'#7b1c3e'
+  tenis:`<svg width="40" height="40" viewBox="0 0 90 90" fill="none"><path d="M12 58c0 0 8-10 18-12l10-2 12-16 12-5 8 3 2 10-5 5-20 5-7 10-30 2z" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M12 58l2 8h62l2-8" stroke="#fff" stroke-width="1.5" fill="none"/></svg>`,
+  roupas:`<svg width="40" height="40" viewBox="0 0 90 90" fill="none"><path d="M30 18l-18 12 8 6 3-3v36h44V33l3 3 8-6-18-12c0 0-5 10-15 10s-15-10-15-10z" stroke="#fff" stroke-width="1.5" fill="none"/></svg>`,
+  acessorios:`<svg width="40" height="40" viewBox="0 0 90 90" fill="none"><rect x="22" y="34" width="46" height="40" rx="3" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M32 34v-8a13 13 0 0126 0v8" stroke="#fff" stroke-width="1.5" fill="none"/></svg>`
 };
 
 let products = [];
 let editId = null, pendingPhotos = [], pendingSizes = [], pendingColors = [];
+let brands = [], categories = [...DEFAULT_CATS];
+
+// ===== LOAD SETTINGS =====
+async function loadSettings() {
+  try {
+    const brandsDoc = await db.collection("config").doc("brands").get();
+    if (brandsDoc.exists) brands = brandsDoc.data().list || [];
+    const catsDoc = await db.collection("config").doc("categories").get();
+    if (catsDoc.exists) {
+      categories = catsDoc.data().list || DEFAULT_CATS;
+    } else {
+      categories = [...DEFAULT_CATS];
+      await saveCategories();
+    }
+  } catch(e) { console.error(e); brands = []; categories = [...DEFAULT_CATS]; }
+}
+
+async function saveBrands() { await db.collection("config").doc("brands").set({ list: brands }); }
+async function saveCategories() { await db.collection("config").doc("categories").set({ list: categories }); }
+
+// ===== BRANDS UI =====
+function renderBrandList() {
+  document.getElementById('brandList').innerHTML = brands.length
+    ? brands.map(b => `
+        <div class="dtag">
+          <span>${b}</span>
+          <button onclick="removeBrand('${b}')" title="Remover">×</button>
+        </div>`).join('')
+    : `<span style="font-size:11px;color:#333;letter-spacing:1px;">Nenhuma marca adicionada</span>`;
+  populateBrandSelect();
+}
+
+async function addBrand() {
+  const inp = document.getElementById('newBrand');
+  const val = inp.value.trim();
+  if (!val || brands.includes(val)) { inp.value=''; return; }
+  brands.push(val); inp.value = '';
+  await saveBrands(); renderBrandList();
+}
+
+async function removeBrand(b) {
+  if (!confirm(`Remover a marca "${b}"?`)) return;
+  brands = brands.filter(x => x !== b);
+  await saveBrands(); renderBrandList();
+}
+
+function populateBrandSelect() {
+  const sel = document.getElementById('fBrand');
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">Sem marca</option>` +
+    brands.map(b => `<option value="${b}">${b}</option>`).join('');
+  if (cur) sel.value = cur;
+}
+
+// ===== CATEGORIES UI =====
+function renderCatList() {
+  document.getElementById('catList').innerHTML = categories.map(c => `
+    <div class="dtag${DEFAULT_CATS.includes(c) ? ' protected' : ''}">
+      <span>${c}</span>
+      <button onclick="removeCategory('${c}')" title="Remover">×</button>
+    </div>`).join('');
+  populateCatSelect();
+}
+
+async function addCategory() {
+  const inp = document.getElementById('newCat');
+  const val = inp.value.trim().toLowerCase();
+  if (!val || categories.includes(val)) { inp.value=''; return; }
+  categories.push(val); inp.value = '';
+  await saveCategories(); renderCatList();
+}
+
+async function removeCategory(c) {
+  if (DEFAULT_CATS.includes(c)) return;
+  if (!confirm(`Remover a categoria "${c}"?`)) return;
+  categories = categories.filter(x => x !== c);
+  await saveCategories(); renderCatList();
+}
+
+function populateCatSelect() {
+  const sel = document.getElementById('fCat');
+  const cur = sel.value;
+  sel.innerHTML = categories.map(c =>
+    `<option value="${c}">${c.charAt(0).toUpperCase()+c.slice(1)}</option>`).join('');
+  if (cur && categories.includes(cur)) sel.value = cur;
+}
 
 // ===== DATA =====
 async function loadAndRender() {
   try {
     const snap = await db.collection("produtos").get();
     products = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-  } catch(e) {
-    console.error("Erro ao carregar:", e);
-    products = [];
-  }
+  } catch(e) { console.error(e); products = []; }
   renderAList();
 }
 
-// ===== FORM HELPERS =====
-function toggleSale() {
-  document.getElementById('opGroup').style.display =
-    document.getElementById('fBadge').value === 'sale' ? 'block' : 'none';
+// ===== COLOR PICKER =====
+function updateColorPreview() {
+  const hex = document.getElementById('colorPicker').value;
+  document.getElementById('colorSwatch').style.background = hex;
+  document.getElementById('colorHexLabel').textContent = hex;
 }
 
-function updateSwatch() {
-  document.getElementById('colorSwatch').style.background = document.getElementById('colorPicker').value;
+function addColor() {
+  const hex = document.getElementById('colorPicker').value;
+  if (pendingColors.find(c => c.hex === hex)) return; // evita duplicata
+  pendingColors.push({ hex });
+  renderColorTags();
 }
 
+function removeColor(hex) { pendingColors = pendingColors.filter(c => c.hex !== hex); renderColorTags(); }
+
+function renderColorTags() {
+  document.getElementById('colorTags').innerHTML = pendingColors.map(c =>
+    `<div class="ctag"><div class="csw" style="background:${c.hex}"></div><span class="chex">${c.hex}</span><button onclick="removeColor('${c.hex}')">×</button></div>`).join('');
+}
+
+// ===== SIZES =====
 function addSize() {
   const inp = document.getElementById('sizeInput');
   const val = inp.value.trim();
   if (!val) return;
-  val.split(',').map(v => v.trim()).filter(Boolean).forEach(v => {
+  val.split(',').map(v=>v.trim()).filter(Boolean).forEach(v => {
     if (!pendingSizes.includes(v)) pendingSizes.push(v);
   });
-  inp.value = '';
-  renderSizeTags();
+  inp.value = ''; renderSizeTags();
 }
-
-function removeSize(s) { pendingSizes = pendingSizes.filter(x => x !== s); renderSizeTags(); }
-
+function removeSize(s) { pendingSizes = pendingSizes.filter(x=>x!==s); renderSizeTags(); }
 function renderSizeTags() {
   document.getElementById('sizeTags').innerHTML = pendingSizes.map(s =>
     `<div class="stag">${s}<button onclick="removeSize('${s}')">×</button></div>`).join('');
 }
 
-function addColor() {
-  const name = document.getElementById('colorName').value.trim();
-  const hex = document.getElementById('colorPicker').value;
-  if (!name) return;
-  const resolvedHex = namedColors[name.toLowerCase()] || hex;
-  if (!pendingColors.find(c => c.name.toLowerCase() === name.toLowerCase()))
-    pendingColors.push({ name, hex: resolvedHex });
-  document.getElementById('colorName').value = '';
-  renderColorTags();
+// ===== PHOTOS =====
+async function uploadToCloudinary(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", "adm-rods");
+  const res = await fetch("https://api.cloudinary.com/v1_1/daqguurar/image/upload", { method:"POST", body:formData });
+  const data = await res.json();
+  return data.secure_url;
 }
 
-function removeColor(name) { pendingColors = pendingColors.filter(c => c.name !== name); renderColorTags(); }
-
-function renderColorTags() {
-  document.getElementById('colorTags').innerHTML = pendingColors.map(c =>
-    `<div class="ctag"><div class="csw" style="background:${c.hex}"></div>${c.name}<button onclick="removeColor('${c.name}')">×</button></div>`).join('');
-}
-
-function addPhotos(e) {
-  Array.from(e.target.files).forEach(f => {
-    const reader = new FileReader();
-    reader.onload = ev => { pendingPhotos.push(ev.target.result); renderPhotoPreviews(); };
-    reader.readAsDataURL(f);
-  });
+async function addPhotos(e) {
+  const files = Array.from(e.target.files);
+  for (let f of files) {
+    try {
+      const url = await uploadToCloudinary(f);
+      pendingPhotos.push(url); renderPhotoPreviews();
+    } catch(err) { console.error(err); alert("Erro ao enviar imagem."); }
+  }
   document.getElementById('imgFiles').value = '';
 }
-
-function removePhoto(i) { pendingPhotos.splice(i, 1); renderPhotoPreviews(); }
-
+function removePhoto(i) { pendingPhotos.splice(i,1); renderPhotoPreviews(); }
 function renderPhotoPreviews() {
   document.getElementById('photosHint').style.display = pendingPhotos.length ? 'none' : 'block';
-  document.getElementById('photoPreviews').innerHTML = pendingPhotos.map((img, i) =>
+  document.getElementById('photoPreviews').innerHTML = pendingPhotos.map((img,i) =>
     `<div class="pprev"><img src="${img}"/><button class="pprev-rm" onclick="removePhoto(${i})">×</button></div>`).join('');
 }
 
@@ -400,56 +421,59 @@ async function saveProduct() {
   const name = document.getElementById('fName').value.trim();
   const price = parseFloat(document.getElementById('fPrice').value);
   const cat = document.getElementById('fCat').value;
-  const badge = document.getElementById('fBadge').value;
+  const brand = document.getElementById('fBrand').value;
   const desc = document.getElementById('fDesc').value.trim();
-  const oldPrice = badge === 'sale' ? parseFloat(document.getElementById('fOld').value) || null : null;
+
   if (!name || !price || !desc) { alert("Preencha nome, preço e descrição."); return; }
-  const discount = oldPrice && price ? Math.round((1 - price / oldPrice) * 100) : null;
+
   const data = {
-    name, price, cat, badge: badge || null, desc, oldPrice, discount,
-    sizes: [...pendingSizes], colors: [...pendingColors],
+    name, price, cat,
+    brand: brand || null,
+    badge: null,
+    desc,
+    oldPrice: null,
+    discount: null,
+    sizes: [...pendingSizes],
+    colors: [...pendingColors],
     photos: pendingPhotos.length ? [...pendingPhotos] : []
   };
+
   try {
     if (editId) {
       await db.collection("produtos").doc(String(editId)).update(data);
-      const idx = products.findIndex(p => p.id == editId);
-      if (idx !== -1) products[idx] = { id: editId, ...data };
     } else {
-      const docRef = await db.collection("produtos").add(data);
-      products.push({ id: docRef.id, ...data });
+      await db.collection("produtos").add(data);
     }
+    editId = null;
     resetForm();
-    renderAList();
-  } catch(e) { console.error("Erro ao salvar:", e); alert("Erro ao salvar."); }
+    await loadAndRender();
+  } catch (e) { console.error(e); alert("Erro ao salvar."); }
 }
 
 // ===== EDIT / DELETE =====
 function editProduct(id) {
-  const p = products.find(x => x.id === id); if (!p) return;
+  const p = products.find(x=>x.id===id); if (!p) return;
   editId = id;
   document.getElementById('fName').value = p.name;
   document.getElementById('fPrice').value = p.price;
-  document.getElementById('fCat').value = p.cat;
-  document.getElementById('fBadge').value = p.badge || '';
+  populateCatSelect(); document.getElementById('fCat').value = p.cat;
+  populateBrandSelect(); document.getElementById('fBrand').value = p.brand || '';
   document.getElementById('fDesc').value = p.desc;
-  document.getElementById('fOld').value = p.oldPrice || '';
-  document.getElementById('opGroup').style.display = p.badge === 'sale' ? 'block' : 'none';
-  pendingSizes = [...(p.sizes || [])];
-  pendingColors = [...(p.colors || [])];
-  pendingPhotos = [...(p.photos || [])];
+  pendingSizes = [...(p.sizes||[])];
+  pendingColors = [...(p.colors||[])];
+  pendingPhotos = [...(p.photos||[])];
   renderSizeTags(); renderColorTags(); renderPhotoPreviews();
   document.getElementById('ftitle').textContent = 'Editar produto';
   document.getElementById('saveBtn').textContent = 'Salvar alterações';
   document.getElementById('cancelEditBtn').style.display = 'block';
-  document.querySelector('.aform').scrollIntoView({ behavior: 'smooth' });
+  document.querySelector('.aform').scrollIntoView({ behavior:'smooth' });
 }
 
 async function deleteProduct(id) {
   if (!confirm("Remover este produto?")) return;
   try {
     await db.collection("produtos").doc(String(id)).delete();
-    products = products.filter(p => p.id !== id);
+    products = products.filter(p=>p.id!==id);
     if (editId === id) cancelEdit();
     renderAList();
   } catch(e) { console.error(e); }
@@ -458,33 +482,28 @@ async function deleteProduct(id) {
 function cancelEdit() { editId = null; resetForm(); }
 
 function resetForm() {
-  ['fName','fPrice','fDesc','fOld'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('fCat').value = 'tenis';
-  document.getElementById('fBadge').value = '';
-  document.getElementById('opGroup').style.display = 'none';
+  ['fName','fPrice','fDesc'].forEach(id => document.getElementById(id).value = '');
+  populateCatSelect(); populateBrandSelect();
   pendingPhotos = []; pendingSizes = []; pendingColors = [];
   renderPhotoPreviews(); renderSizeTags(); renderColorTags();
   document.getElementById('photosHint').style.display = 'block';
+  document.getElementById('colorPicker').value = '#888888';
+  updateColorPreview();
   document.getElementById('ftitle').textContent = 'Adicionar produto';
   document.getElementById('saveBtn').textContent = 'Salvar produto';
   document.getElementById('cancelEditBtn').style.display = 'none';
 }
 
-// ===== RENDER LIST =====
 function renderAList() {
   const el = document.getElementById('alist');
-  if (!products.length) {
-    el.innerHTML = '<div class="empty">Nenhum produto cadastrado.</div>';
-    return;
-  }
+  if (!products.length) { el.innerHTML = '<div class="empty">Nenhum produto cadastrado.</div>'; return; }
   el.innerHTML = products.map(p => `
     <div class="aitem">
       <div class="athumb">${p.photos && p.photos[0]
-        ? `<img src="${p.photos[0]}"/>`
-        : (svgFb[p.cat] || svgFb.roupas)}</div>
+        ? `<img src="${p.photos[0]}"/>` : (svgFb[p.cat] || svgFb.roupas)}</div>
       <div class="ainfo">
         <div class="ainame">${p.name}</div>
-        <div class="aimeta">${p.cat}${p.badge ? ' · ' + p.badge : ''}</div>
+        <div class="aimeta">${p.cat}${p.brand ? ' · ' + p.brand : ''}</div>
       </div>
       <div class="aiprice">R$${p.price}</div>
       <button class="delbtn" onclick="editProduct('${p.id}')">Editar</button>
@@ -492,7 +511,13 @@ function renderAList() {
     </div>`).join('');
 }
 
-window.addEventListener('load', loadAndRender);
+window.addEventListener('load', async () => {
+  updateColorPreview();
+  await loadSettings();
+  renderBrandList(); renderCatList();
+  populateBrandSelect(); populateCatSelect();
+  await loadAndRender();
+});
 </script>
 </body>
 </html>
